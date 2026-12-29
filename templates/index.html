@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Whisper Studio — %100 Yerel Ses & Video Çözümleyici</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+
+<header class="app-header">
+<div class="container header-inner">
+<h1>Whisper Studio</h1>
+<span class="badge">%100 Yerel • Harici API Yok</span>
+</div>
+</header>
+
+<main class="container">
+
+<section class="upload-zone">
+<div class="drop-area" id="dropArea">
+<p id="dropHint">Ses veya video dosyasını buraya sürükleyin veya <strong>seçin</strong></p>
+<input type="file" id="fileInput" accept=".mp3,.wav,.m4a,.ogg,.mp4,.mkv,.webm" style="display:none">
+<div class="model-row">
+<label>Model:</label>
+<select id="modelSelect">
+<option value="small">Dengeli (small)</option>
+<option value="base">Hızlı (base)</option>
+</select>
+</div>
+<button id="startBtn" disabled>Çözümlemeye Başla</button>
+
+<!-- Mikrofon kayıt kontrolleri -->
+<div class="mic-controls" id="micControls">
+  <button id="micBtn" class="mic-btn">🎙️ Mikrofonla Kaydet</button>
+  <button id="stopMicBtn" class="mic-btn stop hidden">⏹️ Kaydı Durdur (00:00)</button>
+  <div id="micLevel" class="mic-level hidden">
+    <div class="level-track"><div class="level-bar"></div></div>
+  </div>
+  <div id="micError" class="mic-error hidden"></div>
+</div>
+</div>
+<div id="uploadProgress" class="hidden"></div>
+</section>
+
+<div class="panels">
+
+<section class="panel left-panel" id="leftPanel">
+<div class="panel-header">
+<h2>Oynatıcı & Deşifre</h2>
+</div>
+<div class="media-wrapper">
+<audio id="mediaPlayer" controls preload="metadata" style="width:100%"></audio>
+<video id="mediaVideo" controls preload="metadata" style="width:100%;display:none"></video>
+</div>
+<div class="transcript" id="transcript">
+<p class="empty">Henüz deşifre yok. Bir dosya yükleyin.</p>
+</div>
+</section>
+
+<section class="panel right-panel" id="rightPanel">
+<div class="panel-header">
+<h2>Notlar & Arşiv</h2>
+<button id="archiveToggle">Arşiv <span class="arrow">▼</span></button>
+</div>
+
+<div class="notes-tab">
+<button class="tab-btn active" data-tab="summary">Özet</button>
+<button class="tab-btn" data-tab="headings">Ana Başlıklar</button>
+<button class="tab-btn" data-tab="actions">Eylem Maddeleri</button>
+</div>
+
+<div class="tab-content active" id="tab-summary"></div>
+<div class="tab-content" id="tab-headings"></div>
+<div class="tab-content" id="tab-actions"></div>
+
+<div class="export-buttons">
+<button class="export-btn" data-fmt="txt">TXT İndir</button>
+<button class="export-btn" data-fmt="srt">SRT İndir</button>
+<button class="export-btn" data-fmt="md">MD İndir</button>
+<button class="export-btn" data-fmt="docx">📄 Word (.docx)</button>
+<button class="export-btn" data-fmt="pdf">📕 PDF İndir</button>
+<button class="export-btn censored-btn" data-fmt="censored-audio">🔇 Sansürlü Ses İndir (.wav)</button>
+</div>
+
+<label class="kvkk-toggle">
+<input type="checkbox" id="kvkkToggle">
+<span class="toggle-slider"></span>
+<span class="toggle-label">🔒 KVKK Kişisel Verileri Maskele</span>
+</label>
+
+<div class="archive-drawer hidden" id="archiveDrawer">
+<h3>Kayıtlı Çözümlemeler</h3>
+<div class="archive-search">
+<input type="text" id="archiveSearch" placeholder="🔍 Kayıtlar içinde kelime veya dosya ara..." autocomplete="off">
+</div>
+<ul id="archiveList"></ul>
+<button id="archiveClose">Kapat</button>
+</div>
+
+</section>
+
+</div>
+
+</main>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
