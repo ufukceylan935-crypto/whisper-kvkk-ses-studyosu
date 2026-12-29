@@ -1,3 +1,4 @@
+<img width="1891" height="756" alt="Ekran görüntüsü 2026-12-29 155233" src="https://github.com/user-attachments/assets/8f4fd83f-d2f0-4577-957e-2b3b095b6587" />
 # Whisper Studio — %100 Yerel Türkçe Ses/Video Çözümleyici & KVKK Ses Sansürleme Stüdyosu
 
 Whisper Studio, harici API'ye bağlanmadan, tamamen yerel ortamda çalışan Türkçe ses ve video dosyalarının deşifre (speech-to-text) işlemini yapan, akıllı not özeti üreten ve KVKK (Kişisel Verilerin Korunması Kanunu) kapsamında hassas verileri maskeleyen bir masaüstü uygulamasıdır.
